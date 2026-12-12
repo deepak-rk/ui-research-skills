@@ -60,4 +60,5 @@ scripts/                      install.sh, install.ps1
 - Every name and number in the examples is invented.
 - The reels and reference screenshots that the work drew on are not in this repository. They are other people's work.
 - `docs/knowledge/mobile-hub/` holds copies of Mobile Hub documents as they were on 2026-12-12. Links inside them point at that repository and will not resolve here.
-- This repository is private. Read `docs/knowledge/` once before making it public.
+- This repository is public. Before it was made public it was scanned for email addresses, machine names, internal addresses and secrets; none were found. The reference product that some notes mention is never named.
+- `world-class-ui` draws on published practitioner guides, credited at the end of that skill.

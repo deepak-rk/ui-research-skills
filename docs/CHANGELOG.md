@@ -10,4 +10,4 @@ Newest first.
 - **Copied unchanged: `world-class-ui`.** The existing skill file from Mobile Hub's `docs/ui/reference/`.
 - **Knowledge:** owner preferences with the event behind each; copies of Mobile Hub's UI guideline, direction plan, research notes and study research.
 - **Examples:** the motion sketches of 2026-12-12 and the complete v07 study.
-- Repository created.
+- Repository created, then made public the same day.
