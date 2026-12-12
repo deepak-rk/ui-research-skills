@@ -1,0 +1,133 @@
+/* ideas-v07.css: the thirteen component ideas new in v07. Every colour comes from the tokens. */
+.tag.new7 { background: var(--accent-tint-2); font-size: var(--t-xs); font-weight: 600; }
+
+/* 1. hall arrow */
+.hall { display: flex; align-items: flex-start; gap: var(--s3); }
+.hall .harrow { width: 28px; height: 28px; flex: none; color: var(--ink); fill: none; stroke: currentColor; }
+.hall p { margin: 0; }
+
+/* 2. free-time bar */
+.ftb { display: flex; flex-direction: column; gap: var(--s1); margin-top: var(--s2); }
+.ftb.t { min-width: 12rem; margin-top: 0; }
+.ftrack { position: relative; display: block; height: 12px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--border-control); overflow: hidden; }
+.ftrack i { position: absolute; top: 0; bottom: 0; }
+.ftrack .fr { background: var(--accent); }
+.ftrack .bk { background: repeating-linear-gradient(135deg, color-mix(in oklab, var(--ink) 70%, transparent) 0 2px, transparent 2px 5px); box-shadow: inset 2px 0 0 var(--ink); }
+.ftrack .bn { box-shadow: inset 0 0 0 2px var(--ink); }
+.ftrack.none { box-shadow: none; border: 1px dashed var(--muted); }
+.fth { min-width: 13rem; }
+.faxis { position: relative; display: block; height: 1.5em; margin-top: var(--s1); }
+.faxis span { position: absolute; top: 0; transform: translateX(-50%); font-size: var(--t-xs); font-weight: 400; color: var(--muted); white-space: nowrap; }
+.faxis span:first-child { transform: none; }
+
+/* 3. frame age line */
+.fage { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); }
+
+/* 4. pace band */
+.pace { display: flex; flex-direction: column; gap: var(--s3); }
+.pace p { margin: 0; }
+.pace .pband { fill: color-mix(in oklab, var(--accent) 22%, transparent); stroke: color-mix(in oklab, var(--accent) 70%, transparent); stroke-width: 1; }
+.pace .pj { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.legend .pk { display: inline-block; flex: none; }
+.legend .pk.band { width: 18px; height: 10px; background: color-mix(in oklab, var(--accent) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 70%, transparent); }
+.legend .pk.line { width: 18px; height: 2px; background: var(--ink); }
+.pacemini { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.pbar { position: relative; display: inline-block; width: min(8rem, 100%); height: 10px; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--border-control); }
+.pbar .rng { position: absolute; top: 0; bottom: 0; background: color-mix(in oklab, var(--accent) 70%, var(--raised)); }
+.pbar .me { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; background: var(--ink); }
+
+/* 5. reason rows */
+.reasons { display: flex; flex-direction: column; }
+.reasons li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s1) var(--s3); align-items: center; padding: var(--s2) 0; border-top: 1px solid var(--border); }
+.reasons li:first-child { border-top: 0; }
+.reasons .rmsg { overflow-wrap: anywhere; }
+.rdots7 { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; }
+.rdots7 .num { margin-left: var(--s2); }
+.rdot { display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; }
+.rdot i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--danger); }
+.rdot.broken i { width: 10px; height: 10px; border-radius: 1px; background: none; box-shadow: inset 0 0 0 2px var(--warning); transform: rotate(45deg); }
+button.rdot { cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { button.rdot:hover { background: color-mix(in oklab, var(--ink) 8%, transparent); } }
+
+/* 6. replay dots */
+.replay { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+.rdots { display: inline-grid; grid-template-columns: repeat(10, 10px); gap: 3px; flex: none; }
+.rdots i { display: block; width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.rdots i.m { background: var(--ink); }
+.replay.mini { gap: var(--s1) var(--s2); }
+.replay.mini .rdots { grid-template-columns: repeat(20, 7px); gap: 2px; }
+.replay.mini .rdots i { width: 7px; height: 7px; box-shadow: inset 0 0 0 1px var(--ink); }
+
+/* 7. silence ruler */
+.sruler { display: flex; flex-direction: column; gap: var(--s1); min-width: min(12rem, 100%); }
+.srl { position: relative; display: block; height: 28px; }
+.srl::before { content: ""; position: absolute; left: 0; right: 0; top: 20px; height: 1px; background: var(--muted); }
+.srl .tk { position: absolute; top: 16px; width: 1px; height: 9px; background: var(--muted); }
+.srl .gap { position: absolute; top: 15px; height: 11px; min-width: 3px; background: var(--warning); border-radius: 1px; }
+.srl .gap.open { background: var(--danger); border-radius: 1px 0 0 1px; }
+.srl b { position: absolute; top: 0; transform: translateX(-50%); font-size: var(--t-xs); font-weight: 600; white-space: nowrap; line-height: 1.1; }
+.srends { display: flex; justify-content: space-between; }
+
+/* 8. build shelves */
+.shelves { display: flex; flex-direction: column; gap: var(--s3); }
+.shelves p { margin: 0; }
+.shelves ul { display: flex; flex-direction: column; }
+.shelf { display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); gap: var(--s2) var(--s4); padding: var(--s2) 0; border-bottom: 3px solid var(--border-control); }
+.shelf.tgt { border-bottom-color: var(--accent); }
+.shl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); }
+.shp { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s1); }
+.shc { display: inline-flex; align-items: center; gap: var(--s1); min-height: 28px; padding: 0 var(--s2); border-radius: var(--r-sm); background: color-mix(in oklab, var(--ink) 8%, transparent); text-decoration: none; font-size: var(--t-xs); }
+.shc .i { width: 14px; height: 14px; }
+.shc.gone { background: none; border: 1px dashed var(--muted); }
+@media (hover: hover) and (pointer: fine) { .shc:hover { background: color-mix(in oklab, var(--ink) 14%, transparent); } }
+@media (max-width: 560px) { .shelf { grid-template-columns: minmax(0, 1fr); } }
+
+/* 9. noise band */
+.nband .nb { fill: color-mix(in oklab, var(--accent) 18%, transparent); stroke: color-mix(in oklab, var(--accent) 70%, var(--raised)); stroke-width: 1; }
+.nband .nc { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 3 3; }
+.nband .np { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); transform: translate(-50%, -50%); }
+.nband .np.out { width: 11px; height: 11px; border-radius: 1px; background: var(--danger); transform: translate(-50%, -50%) rotate(45deg); }
+.nband .npl { position: absolute; color: var(--danger); font-weight: 600; white-space: nowrap; transform: translate(-50%, 10px); }
+
+/* 11. sideways crumbs */
+.crumbs > div.scw { display: inline-flex; }
+.scw { position: relative; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); min-width: 0; }
+.scb { display: inline-flex; align-items: center; gap: var(--s1); min-height: 28px; max-width: 100%; padding: 0 var(--s2); border: 1px solid var(--border-control); border-radius: var(--r-sm); background: none; color: var(--ink); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.scb .i { flex: none; }
+.scp { display: inline-flex; align-items: center; gap: var(--s1); }
+.scm { position: absolute; top: calc(100% + var(--s1)); left: 0; z-index: 30; width: min(22rem, 86vw); max-height: 60vh; overflow: auto; padding: var(--s2); border: 1px solid var(--border-control); border-radius: var(--r-md); background: var(--raised-2); box-shadow: var(--shadow-lg); }
+.scm[hidden], .scm li[hidden] { display: none; }
+.scm input { width: 100%; min-height: 32px; padding: 0 var(--s2); border: 1px solid var(--border-control); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--t-base); }
+.scm ul { display: flex; flex-direction: column; margin-top: var(--s2); }
+.scm a { display: flex; align-items: center; gap: var(--s2); min-height: 32px; padding: 0 var(--s2); border-radius: var(--r-sm); text-decoration: none; color: var(--ink); }
+.crumbs .scm a[aria-current] { white-space: normal; overflow: visible; background: var(--accent-tint-2); }
+@media (hover: hover) and (pointer: fine) { .scm a:hover { background: color-mix(in oklab, var(--ink) 8%, transparent); } }
+
+/* 12. ageing ladder */
+.ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--s2); }
+.ladder li { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s2) var(--s3); border: 1px solid var(--border); border-radius: var(--r-md); }
+.ladder li.cur { border: 2px solid var(--warning); background: var(--warning-tint); }
+.ladder.compact { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); margin-top: var(--s2); }
+.ladder.compact li { padding: var(--s1) var(--s2); }
+
+/* 13. morning answer: only on a phone */
+.morning { display: none; }
+@media (max-width: 600px) {
+  .morning { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s4); border: 1px solid var(--border); border-radius: var(--r-lg); background: var(--raised); }
+  /* its list is "Needs attention", moved to the top: it is not shown a second time further down */
+  .morning ~ .split section[aria-labelledby="attH"], .morning ~ .hero section[aria-labelledby="attH"] { display: none; }
+}
+.morningdemo > div { display: flex; flex-direction: column; gap: var(--s2); }
+.crumbdemo { padding: var(--s2) var(--s3); border: 1px solid var(--border); border-radius: var(--r-md); }
+
+@media (forced-colors: active) {
+  /* data drawn with boxes keeps its own fills here, as the drawings do */
+  .ftrack, .pbar, .rdots, .rdot, .srl, .nband { forced-color-adjust: none; }
+  .ftrack.none { border-color: GrayText; }
+  .shc { border: 1px solid CanvasText; }
+  .shc.gone { border-style: dashed; }
+  .ladder li { border: 1px solid CanvasText; }
+  .ladder li.cur { outline: 2px solid Highlight; outline-offset: -2px; }
+  .scm, .scb, .morning { border: 1px solid CanvasText; }
+  .crumbs .scm a[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
+}

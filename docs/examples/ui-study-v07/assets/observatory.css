@@ -1,0 +1,132 @@
+/* observatory.css: what v06 adds to the shared app. Colours come from tokens.css only.
+   Three pictures: the dial (home), the eclipse (clear, tail risk, clash) and the constellations (a run). */
+
+/* ---------- the eclipse ---------- */
+.ecl { width: 1.9em; height: 1em; flex: none; vertical-align: -0.15em; }
+.st svg.ecl { width: 1.9em; height: 1em; }
+.ecl .a, .eclbig .a { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.ecl .b, .eclbig .b { fill: none; stroke: var(--accent); stroke-width: 1.6; }
+.ecl .lens, .eclbig .lens { fill: var(--danger); }
+.ecl .touch, .eclbig .touch { fill: var(--warning); }
+.ecl .dash, .eclbig .dash { stroke: var(--muted); stroke-dasharray: 2.5 2.5; }
+.eclbig { width: 132px; height: auto; display: block; }
+.eclbig .a, .eclbig .b { stroke-width: 2.4; }
+.eclbig .dash { stroke-dasharray: 5 5; }
+.vecl { display: flex; flex-direction: column; align-items: center; gap: var(--s1); }
+.verdict .vecl .count { font-size: var(--t-3xl); }
+.verdict .vecl .count small { font-size: var(--t-base); }
+.week { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-top: var(--s2); font-size: var(--t-xs); color: var(--muted); }
+.week span { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.week .ecl { font-size: var(--t-base); }
+.days button .mk .ecl { font-size: var(--t-sm); }
+
+/* ---------- the dial ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s6); align-items: start; }
+.dialp { gap: var(--s4); }
+.dial { display: block; width: 100%; max-width: 440px; height: auto; margin-inline: auto; overflow: visible; }
+.dial .pastw { fill: color-mix(in oklab, var(--ink) 5%, transparent); }
+.dial .bezel { fill: none; stroke: var(--border-control); stroke-width: 1.5; }
+.dial .tick { stroke: var(--border-control); stroke-width: 1; }
+.dial .tick.maj { stroke: var(--ink); stroke-width: 1.5; }
+.dial text { fill: var(--muted); font-size: var(--fs, 11px); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.dial .ring { fill: none; stroke: var(--border); stroke-width: 1; }
+.dial .ring.hot { stroke: var(--warning); stroke-dasharray: 2 4; }
+.dial .band { fill: none; stroke: transparent; }
+.dial .band.alt { stroke: color-mix(in oklab, var(--ink) 3.5%, transparent); }
+.dial .band.hot { stroke: color-mix(in oklab, var(--warning) 8%, transparent); }
+.dial .code { fill: var(--ink); font-size: var(--fsc, 9.5px); font-family: var(--font-mono); text-anchor: middle; paint-order: stroke; stroke: var(--raised); stroke-width: 3.5px; stroke-linejoin: round; }
+.dial .arc, .dlegend .arc { fill: none; stroke-width: 7; }
+.dial .grab { fill: none; stroke: transparent; stroke-width: 15; }
+.dial .grabc { fill: transparent; }
+.dial .passed, .dlegend .passed { stroke: color-mix(in oklab, var(--ink) 56%, transparent); }
+.dial .failed, .dlegend .failed { stroke: var(--danger); }
+.dial .broken { stroke: var(--warning); stroke-dasharray: 3 2; }
+.dial .live, .dlegend .live { stroke: var(--accent); }
+.dial .rest { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 3 3; }
+.dial .due, .dlegend .due { stroke: color-mix(in oklab, var(--ink) 78%, transparent); stroke-width: 3; }
+.dial .duetail, .dlegend .duetail { stroke: color-mix(in oklab, var(--ink) 78%, transparent); stroke-width: 3; stroke-dasharray: 2 3; }
+.dial .hit.clash { stroke: var(--danger); stroke-width: 10; }
+.dial .hit.tail { stroke: var(--warning); stroke-width: 10; stroke-dasharray: 2 2; }
+.dial .hand { stroke: var(--accent); stroke-width: 2; }
+.dial .nowt { fill: var(--accent); font-size: calc(var(--fs, 11px) + 2px); font-weight: 600; }
+.dial .hub { fill: var(--raised-2); stroke: var(--border-control); stroke-width: 1.5; }
+.dial .hubn { fill: var(--ink); font-size: var(--fsh, 30px); font-weight: 600; text-anchor: middle; }
+.dial .hubl { text-anchor: middle; font-size: var(--fl, 11px); }
+.dial .n-free { fill: var(--ink); stroke: var(--raised); stroke-width: 1.5; }
+.dial .n-busy { fill: var(--accent); }
+.dial .n-halo { fill: var(--raised); stroke: var(--accent); stroke-width: 1.5; }
+.dial .n-off { fill: var(--raised); stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 2 2; }
+.dial .n-x { stroke: var(--danger); stroke-width: 1.5; fill: none; }
+.dial .n-mnt { fill: var(--raised); stroke: var(--warning); stroke-width: 1.6; }
+.dial .n-stale { fill: var(--raised); stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 2; }
+.dial .n-count { fill: var(--raised-2); stroke: var(--accent); stroke-width: 1.5; }
+.dial .n-count.stale { stroke: var(--muted); stroke-dasharray: 3 3; }
+/* the lines that make up the instrument keep their weight on screen however small the dial is drawn */
+.dial .ring, .dial .bezel, .dial .tick, .dial .hand, .dial .hub, .dial .n-count, .dial .m-a, .dial .m-b { vector-effect: non-scaling-stroke; }
+.handlist { display: flex; flex-direction: column; gap: var(--s2); }
+.handlist .hn { min-width: 5.5rem; }
+.wdev.stale { background: none; box-shadow: inset 0 0 0 1px var(--border-control); }
+.dial .n-num { fill: var(--ink); font-size: max(12px, var(--fs, 12px)); font-weight: 600; text-anchor: middle; }
+.dial .m-a { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.dial .m-b { fill: none; stroke: var(--danger); stroke-width: 1.4; }
+.dial .m-b.tail { stroke: var(--warning); }
+.dial .m-lens { fill: var(--danger); }
+.dial .m-touch { fill: var(--warning); }
+.dial a { cursor: pointer; }
+.dial a:focus-visible { outline: none; }
+.dial a:focus-visible .grab, .dial a:focus-visible .grabc { stroke: var(--focus); stroke-width: 2; fill: none; }
+@media (hover: hover) and (pointer: fine) { .dial a:hover .arc { stroke-width: 10; } .dial a:hover .due, .dial a:hover .duetail { stroke-width: 5; } }
+.dlegend svg { width: 26px; height: 10px; }
+.dlegend .arc { stroke-width: 5; }
+.dlegend .due, .dlegend .duetail { stroke-width: 3; }
+.dlegend .ecl { font-size: var(--t-sm); }
+.weekahead { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s2); }
+.weekahead button { display: flex; flex-direction: column; align-items: center; gap: var(--s1); min-height: 64px; padding: var(--s2) var(--s1); border: 1px solid var(--border); border-radius: var(--r-md); background: transparent; cursor: pointer; }
+.weekahead button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-tint); }
+.weekahead button.clash { border-color: var(--danger); }
+.weekahead button.tail { border-color: var(--warning); border-style: dashed; }
+.weekahead .ecl { font-size: var(--t-lg); }
+@media (hover: hover) and (pointer: fine) { .weekahead button:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); } }
+
+/* ---------- constellations ---------- */
+.constel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); gap: var(--s4) var(--s8); margin: var(--s3) 0; }
+.con { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.sky2 { position: relative; height: 104px; }
+.sky2 svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sky2 polyline { fill: none; stroke: var(--border-control); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.star { position: absolute; width: var(--d); height: var(--d); padding: 0; border: 0; background: none; transform: translate(-50%, -50%); cursor: pointer; display: inline-block; }
+button.star::after { content: ""; position: absolute; inset: -9px; }
+.star .dot { position: absolute; inset: 0; border-radius: 50%; background: var(--ink); }
+.star.failed .dot { background: var(--danger); box-shadow: 0 0 0 4px color-mix(in oklab, var(--danger) 32%, transparent); }
+.star.broken .dot { background: var(--warning); border-radius: 2px; transform: rotate(45deg); }
+.star.skipped .dot { background: transparent; outline: 1.5px dashed var(--muted); outline-offset: -1.5px; }
+.star.pending .dot { background: transparent; outline: 1px solid var(--border-control); outline-offset: -1px; }
+.star.running .dot { background: var(--accent); box-shadow: 0 0 0 4px var(--accent-tint-2); }
+.star[aria-pressed="true"] .dot { outline: 2px solid var(--ink); outline-offset: 4px; }
+.star:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; border-radius: 50%; }
+.star .num { position: absolute; left: calc(100% + 7px); top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.legend .star { vertical-align: middle; }
+.nights { display: flex; flex-direction: column; gap: var(--s3); }
+.nights ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: var(--s3); }
+.nights a { display: flex; flex-direction: column; gap: var(--s1); padding: var(--s2); border: 1px solid var(--border); border-radius: var(--r-md); text-decoration: none; }
+.nights li:first-child a { border-color: var(--border-control); }
+.nights svg { width: 100%; height: auto; display: block; }
+.nights polyline { fill: none; stroke: var(--border); stroke-width: 0.5; }
+.nights circle { fill: color-mix(in oklab, var(--ink) 60%, transparent); }
+.nights .f { fill: var(--danger); }
+.nights .b { fill: var(--warning); }
+.nights .s { fill: none; stroke: var(--muted); stroke-width: 0.6; }
+@media (hover: hover) and (pointer: fine) { .nights a:hover { background: color-mix(in oklab, var(--ink) 5%, transparent); } }
+
+@media (max-width: 1100px) { .hero { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .weekahead { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .eclbig { width: 104px; }
+}
+@media (forced-colors: active) {
+  .ecl .lens, .eclbig .lens, .dial .m-lens { fill: Highlight; }
+  /* a host's ring is a faint gridline by design; on a contrast theme it is drawn in the system's grey so it can be seen at all */
+  .sky .ring:not(.hot), .dial .ring { stroke: GrayText; }
+  .weekahead button, .nights a { border: 1px solid CanvasText; }
+  .star .dot { background: CanvasText; forced-color-adjust: none; }
+}

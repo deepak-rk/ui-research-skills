@@ -1,0 +1,65 @@
+/* world-signal.css: Signal box. Every colour comes from the tokens. */
+.sbline { display: block; max-width: 100%; height: auto; margin-inline: auto; overflow: visible; }
+.sbline text { fill: var(--muted); font-size: var(--fs, 11px); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.sbline .sbbig { fill: var(--ink); font-size: calc(var(--fsb, 13px) * 1.9); font-weight: 600; }
+.sbline .sbh, .sbline .sbname { fill: var(--ink); font-weight: 600; }
+.sbline .sbhot { fill: var(--danger); font-weight: 600; }
+.sbline .sbtt, .sbline .sbq { fill: var(--ink); }
+.sbline .sbmain, .sbline .sbdepot { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sbline .sbsiding, .sbline .sbspur { fill: none; stroke: color-mix(in oklab, var(--ink) 60%, var(--raised)); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.sbline .sbsiding.gone, .sbline .sbspur.gone { stroke: var(--muted); stroke-dasharray: 4 3; }
+.sbline .sbbuf { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sbline .sbst { fill: var(--raised); stroke: var(--ink); stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+.sbline .sbtrain { fill: color-mix(in oklab, var(--ink) 9%, var(--raised)); stroke: var(--ink); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.sbline .sbtrain.held { stroke: var(--warning); stroke-width: 3.2; }
+.sbline .sbtrain.gone { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+.sbline .tk { stroke-width: 1.8; vector-effect: non-scaling-stroke; }
+.sbline .tk.free { fill: var(--accent); stroke: none; }
+.sbline .tk.smoke, .sbline .tk.in { fill: none; stroke: var(--ink); }
+.sbline .tk.off { fill: none; stroke: var(--danger); }
+.sbline .tkx { fill: none; stroke: var(--danger); stroke-width: 1.8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sbline .tk.gone { fill: none; stroke: var(--muted); stroke-dasharray: 3 2.5; }
+.sbline .q { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.sbline .halo, .sbline .halo2 { fill: transparent; stroke: transparent; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.sbline a { cursor: pointer; }
+.sbline a:focus-visible { outline: none; }   /* a ring drawn round the token or train is the focus mark */
+.sbline a:focus-visible .halo, .sbline a:hover .halo, .sbline a:focus-visible .halo2, .sbline a:hover .halo2 { stroke: var(--focus); }
+.sbline a.sbtr:focus-visible .sbtrain, .sbline a.sbtr:hover .sbtrain { stroke: var(--focus); stroke-width: 3; }
+.sbline .sbsig .sh, .wg .sh { fill: color-mix(in oklab, var(--ink) 10%, var(--raised)); stroke: var(--ink); stroke-width: 1.2; }
+.sbline .sbsig .sl, .wg .sl { stroke: none; }
+.wg .sl.c, .sbsig .sl.c { fill: var(--accent); }
+.wg .sl.t, .sbsig .sl.t { fill: var(--warning); }
+.wg .sl.x, .sbsig .sl.x { fill: var(--danger); }
+.legend svg.sbk { width: 18px; height: 18px; margin: 0; }
+.sbdl { display: flex; flex-direction: column; gap: var(--s2); }
+.sbdh { min-width: 6.5em; }
+.sbdc { display: inline-flex; align-items: center; gap: var(--s2); min-height: 28px; padding: 0 var(--s2); border-radius: var(--r-sm); background: color-mix(in oklab, var(--ink) 6%, transparent); text-decoration: none; overflow-wrap: anywhere; }
+@media (hover: hover) and (pointer: fine) { .sbdc:hover { background: color-mix(in oklab, var(--ink) 10%, transparent); } }
+
+/* the run as a journey tape */
+.sbtape { display: flex; flex-direction: column; gap: var(--s4); }
+.sbstages { display: flex; flex-wrap: wrap; gap: 2px; }
+.sbstages li { display: flex; flex-direction: column; min-width: 5.5rem; padding: var(--s1) var(--s2); border: 1px solid var(--border-control); border-radius: var(--r-sm); }
+.sbstages li.skipped { border-style: dashed; }
+.sbstages li.running { border: 2px solid var(--accent); }
+.sbstages li.error { border: 2px solid var(--danger); }
+.sbfold { display: flex; flex-direction: column; gap: var(--s1); }
+.sbfold > .row { flex-wrap: wrap; }
+.sbrow { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.sbat { min-width: 3.6em; flex: none; }
+.sbblocks { display: flex; flex-wrap: wrap; gap: 2px; min-width: 0; }
+.sbb { height: 24px; min-width: 24px; padding: 0; border: 0; border-radius: var(--r-sm); background: var(--mark-passed); color: var(--on-accent-base); cursor: pointer; font-size: var(--t-xs); font-weight: 600; font-variant-numeric: tabular-nums; display: inline-grid; place-items: center; }
+.sbb.failed { background: var(--danger); }
+.sbb.broken { color: var(--ink); background: repeating-linear-gradient(45deg, var(--warning-tint) 0 3px, color-mix(in oklab, var(--warning) 45%, var(--raised)) 3px 6px); box-shadow: inset 0 0 0 2px var(--warning); }
+.sbb.skipped { background: none; border: 1.5px dashed var(--muted); }
+.sbb.running { background: none; box-shadow: inset 0 0 0 2.5px var(--accent); }
+.sbb.pending { background: none; box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 30%, transparent); }
+.sbb[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sbb:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+i.sbkey { display: inline-grid; width: 30px; height: 16px; min-width: 0; font-style: normal; cursor: default; }
+
+@media (forced-colors: active) {
+  /* the tape is data drawn with boxes: it keeps its own fills */
+  .sbtape, .sbdc { forced-color-adjust: none; }
+  .sbb:focus-visible { outline-color: Highlight; }
+}

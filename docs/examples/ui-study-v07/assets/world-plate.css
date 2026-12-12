@@ -1,0 +1,68 @@
+/* world-plate.css: Well plate. Every colour comes from the tokens. */
+.plate { display: block; max-width: 100%; height: auto; margin-inline: auto; overflow: visible; }
+.plate text { fill: var(--muted); font-size: var(--fs, 11px); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.plate .rl { fill: var(--ink); font-weight: 600; }
+.plate .rn { fill: var(--ink); }
+.plate .hot { fill: var(--danger); font-weight: 600; }
+.plate .pbig { fill: var(--ink); font-size: var(--fsb, 24px); font-weight: 600; }
+.plate .pbigl { fill: var(--muted); }
+.plate .pframe { fill: color-mix(in oklab, var(--ink) 3%, var(--raised)); stroke: var(--border-control); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.plate .band.gone { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+.plate .w { stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.plate .w-free { fill: color-mix(in oklab, var(--accent) 12%, transparent); stroke: var(--accent); stroke-width: 2.6; }
+.plate .w-smoke, .plate .w-in { fill: none; stroke: var(--ink); }
+.plate .w-busy { fill: color-mix(in oklab, var(--ink) 78%, var(--raised)); stroke: none; }
+.plate .w-off { fill: none; stroke: var(--danger); }
+.plate .w-x { fill: none; stroke: var(--danger); stroke-width: 1.8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.plate .w-gone { fill: none; stroke: var(--muted); stroke-dasharray: 3 3; }
+.plate .q { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.plate .w-none { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 1 3; stroke-linecap: round; }
+.plate .halo { fill: transparent; stroke: transparent; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.plate a { cursor: pointer; }
+.plate a:focus-visible { outline: none; }   /* the halo is the focus mark: an outline is boxy on a round well */
+.plate a:focus-visible .halo, .plate a:hover .halo { stroke: var(--focus); }
+.legend svg.pk, .pchip svg.pk { width: 18px; height: 18px; flex: none; margin: 0; }
+.pchip .col { gap: 0; }
+.pkey { text-align: center; }
+.pkey .hotw { color: var(--danger); font-weight: 600; }
+.pindex { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--s1) var(--s4); }
+.pchip { display: flex; align-items: center; gap: var(--s2); min-height: 32px; padding: var(--s1) var(--s2); border-radius: var(--r-sm); text-decoration: none; }
+.pchip .pa { font-weight: 600; min-width: 2.2em; font-variant-numeric: tabular-nums; }
+.pchip .pname { overflow-wrap: anywhere; }
+.pchip.gone { box-shadow: inset 0 0 0 1px var(--border-control); }
+@media (hover: hover) and (pointer: fine) { .pchip:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); } }
+
+/* the sign: a tube and a mark */
+.wg .pt { stroke: var(--ink); }
+.wg .pl { fill: color-mix(in oklab, var(--ink) 55%, transparent); stroke: none; }
+.wg .pl.c { fill: var(--accent); }
+.wg .pl.x { fill: var(--danger); }
+.wg .pf { stroke: var(--warning); stroke-width: 1.3; stroke-dasharray: 1.6 1.3; }
+.wg .pm { stroke: var(--ink); stroke-width: 1.4; }
+
+/* the run as a readout */
+.readouts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--s4) var(--s6); }
+.rdo { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+.rdo > .row { flex-wrap: wrap; }
+.rline { display: flex; flex-wrap: wrap; }
+.rk { position: relative; width: 24px; height: 72px; padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: inherit; cursor: pointer; }
+.rk::before { content: ""; position: absolute; left: 0; right: 0; top: 35px; height: 2px; background: color-mix(in oklab, var(--ink) 55%, var(--raised)); }
+.rk.skipped::before { height: 0; background: none; border-top: 2px dashed var(--muted); }
+.rk .sp { position: absolute; left: 7px; width: 10px; }
+.rk.passed .sp { bottom: 37px; height: calc(var(--h) * 33px); background: var(--mark-passed); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.rk.failed .sp { top: 37px; height: calc(var(--h) * 33px); background: var(--danger); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.rk.broken .sp { top: 31px; height: 10px; border: 2px solid var(--warning); background: var(--raised); transform: rotate(45deg); }
+.rk.running .sp { top: 29px; left: 6px; width: 12px; height: 12px; border: 2.5px solid var(--accent); border-radius: 50%; background: var(--raised); }
+.rk.pending .sp { top: 30px; left: 11px; width: 2px; height: 12px; background: color-mix(in oklab, var(--ink) 30%, transparent); }
+.rk .rnum { position: absolute; left: 0; right: 0; top: 6px; text-align: center; font-size: var(--t-xs); font-weight: 600; color: var(--danger); }
+.rk.broken .rnum { color: var(--warning); }
+.rk[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.rk:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) { .rk:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); } }
+
+@media (forced-colors: active) {
+  /* the readout is data drawn with boxes: it keeps its own fills (the theme follows the system palette, see applyTheme) */
+  .readouts { forced-color-adjust: none; }
+  .rk:focus-visible { outline-color: Highlight; }
+  .pchip.gone { border: 1px dashed CanvasText; }
+}

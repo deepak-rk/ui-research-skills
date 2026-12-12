@@ -1,0 +1,11 @@
+{
+  "name": "ui-research-skills",
+  "owner": { "name": "deepak-rk" },
+  "plugins": [
+    {
+      "name": "ui-research",
+      "source": "./",
+      "description": "UI research skills: reference-to-mockups, ui-screen-research, ui-direction-study, world-class-ui"
+    }
+  ]
+}

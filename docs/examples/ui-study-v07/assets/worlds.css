@@ -1,0 +1,232 @@
+/* worlds.css: the pictures of Greenhouse, Hive, Sonar and Weather station, and the three component ideas.
+   Colours come from tokens.css only. */
+
+/* ---------- shared ---------- */
+.wweek { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s2); }
+.wweek li { display: flex; }
+.wweek li > * { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: var(--s1); min-height: 64px; padding: var(--s2) var(--s1); border: 1px solid var(--border); border-radius: var(--r-md); text-decoration: none; text-align: center; }
+.wweek li.clash > * { border-color: var(--danger); }
+.wweek li.tail > * { border-color: var(--warning); border-style: dashed; }
+.wweek .ecl { font-size: var(--t-lg); }
+@media (hover: hover) and (pointer: fine) { .wweek a:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); } }
+.wg * { fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.eclbig.wg * { vector-effect: non-scaling-stroke; stroke-width: 2.4; }
+.gh, .hv, .sn { display: block; width: 100%; height: auto; margin-inline: auto; }
+.gh { max-width: 760px; } .hv { max-width: 470px; } .sn { max-width: 440px; }
+/* on a narrow box the benches and frames stand one under the other, close to full size */
+.gh.stack, .hv.stack { max-width: 400px; }
+/* text sizes come from the drawing (--fs, --fsb): it knows how large it will be on screen */
+.gh text, .hv text, .sn text { font-family: var(--font-sans); fill: var(--muted); font-size: var(--fs, 11px); font-variant-numeric: tabular-nums; }
+.gh .grabc, .hv .grabc, .sn .grabc { fill: transparent; }
+.gh a:focus-visible, .hv a:focus-visible, .sn a:focus-visible { outline: none; }
+.gh a:focus-visible .grabc, .sn a:focus-visible .grabc { stroke: var(--focus); stroke-width: 2; }
+.hv a:focus-visible .cellh { stroke: var(--focus); stroke-width: 3; }
+.pn { fill: var(--ink) !important; font-family: var(--font-mono) !important; font-size: var(--fsb, 13px) !important; font-weight: 600; text-anchor: middle; }
+.ps { text-anchor: middle; }
+.ps.run { fill: var(--accent) !important; font-weight: 600; }
+text.bad { fill: var(--danger) !important; font-weight: 600; }
+text.warn { fill: var(--warning) !important; font-weight: 600; }
+/* a picture shorter than the column beside it sits in the middle of its panel, not at the top of a gap */
+.hero { align-items: stretch; }
+.hero > .dialp > #heroBox { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+.bh { fill: var(--ink) !important; font-size: var(--fsb, 13px) !important; font-weight: 600; }
+.legend svg.gh, .legend svg.hv, .legend svg.sn { width: 20px; height: 20px; display: inline-block; }
+.legend svg.hvsmall { width: 168px; height: 17px; }
+
+/* ---------- Greenhouse ---------- */
+.wg .sp { stroke: var(--accent); }
+.wg .sp.a { stroke: var(--ink); }
+.wg .sp.x { stroke: var(--danger); }
+.gh .glass { fill: none; stroke: var(--border-control); stroke-width: 2; }
+.gh .bar { stroke: var(--border); stroke-width: 1; }
+.gh .bench { fill: var(--surface); stroke: var(--border-control); stroke-width: 1.2; }
+.gh .bench.hot { stroke: var(--danger); stroke-dasharray: 5 4; }
+.gh .leaf { fill: color-mix(in oklab, var(--success) 12%, transparent); stroke: var(--success); stroke-width: 1.3; }
+.gh .leaf.dry { fill: color-mix(in oklab, var(--warning) 18%, transparent); stroke: var(--warning); stroke-dasharray: 3 2; }
+.gh .pot { fill: var(--surface); stroke: var(--ink); stroke-width: 1.6; }
+.gh .bench.gone { stroke: var(--muted); stroke-dasharray: 3 4; }
+.gh .gone .leaf, .gh .gone .petal, .gh .gone .bud, .gh .gone .pot, .gh .gone .heart, .gh .gone .potoff, .gh .gone .potfix, .gh .gone .wilt, .gh .gone .wx, .gh .gone .fixl { fill: none; stroke: var(--muted); stroke-width: 1.3; stroke-dasharray: 3 3; }
+.gh .potnone { fill: none; stroke: var(--border-control); stroke-width: 1.4; stroke-dasharray: 3 3; }
+.gh .petal { fill: var(--ink); stroke: var(--surface); stroke-width: 1.4; }
+.gh .bud { fill: none; stroke: var(--border-control); stroke-width: 1.2; stroke-dasharray: 2 3; }
+.gh .heart { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
+.gh .potoff { fill: none; stroke: var(--danger); stroke-width: 1.6; stroke-dasharray: 3 3; }
+.gh .wilt { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; }
+.gh .wx, .hv .wx { fill: none; stroke: var(--danger); stroke-width: 1.8; stroke-linecap: round; }
+.gh .potfix { fill: color-mix(in oklab, var(--warning) 14%, transparent); stroke: var(--warning); stroke-width: 1.6; }
+.gh .fixl { fill: none; stroke: var(--warning); stroke-width: 1.4; stroke-linecap: round; }
+.tray { display: grid; grid-template-columns: repeat(5, 28px); gap: var(--s1); padding: var(--s2); width: max-content; max-width: 100%; border-radius: var(--r-md); background: var(--sunken); border: 1px solid var(--border); }
+.cell { width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--r-sm); background: color-mix(in oklab, var(--ink) 9%, transparent); cursor: pointer; display: inline-grid; place-items: center; vertical-align: middle; }
+.cell:disabled { cursor: default; }
+.cell svg { width: 18px; height: 18px; fill: none; stroke: var(--success); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.cell.failed { background: var(--danger-tint); box-shadow: inset 0 0 0 1.5px var(--danger); }
+.cell.failed svg { stroke: var(--danger); }
+.cell.broken { box-shadow: inset 0 0 0 1.5px var(--warning); }
+.cell.broken svg { stroke: var(--warning); }
+.cell.skipped { background: transparent; box-shadow: inset 0 0 0 1px var(--border-control); }
+.cell.pending { background: color-mix(in oklab, var(--ink) 5%, transparent); }
+.cell.running { box-shadow: inset 0 0 0 2px var(--accent); }
+.cell.running svg { stroke: var(--accent); }
+.cell[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- Hive ---------- */
+.wg .hl { fill: color-mix(in oklab, var(--accent) 55%, transparent); stroke: none; }
+.wg .hr { fill: color-mix(in oklab, var(--ink) 35%, transparent); stroke: none; }
+.wg .seam.x { stroke: var(--danger); stroke-width: 1.8; }
+.wg .seam.t { stroke: var(--warning); stroke-dasharray: 2 2; }
+.hv .honey { fill: color-mix(in oklab, var(--accent) 42%, transparent); }
+.hv .level { stroke: var(--accent); stroke-width: 2.4; }
+.hv .stripe { fill: none; stroke: color-mix(in oklab, var(--warning) 55%, transparent); stroke-width: 1.4; stroke-linecap: round; }
+.hv .wx.thin { stroke-width: 1.3; }
+.hv .pn, .hv .ps { paint-order: stroke; stroke: var(--raised); stroke-width: 3.5px; stroke-linejoin: round; }
+.hv .cellh { fill: transparent; stroke: var(--border-control); stroke-width: 1.6; }
+.hv .cellh.c-inuse { stroke: var(--accent); stroke-width: 2.2; }
+.hv .cellh.c-offline { stroke: var(--danger); stroke-dasharray: 5 4; }
+.hv .cellh.c-maintenance { stroke: var(--warning); stroke-dasharray: 2 3; fill: color-mix(in oklab, var(--warning) 10%, transparent); }
+.hv .fbar { fill: var(--border-control); }
+.hv .fbar.hot { fill: var(--danger); }
+.hv .fbar.gone { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.hv .cellh.c-gone { stroke: var(--muted); stroke-dasharray: 3 4; }
+.hv .cellh.c-none { stroke: var(--border-control); stroke-dasharray: 3 4; }
+.hv .cells { fill: none; stroke: var(--border-control); stroke-width: 1.2; }
+.hv .cells.busy { fill: color-mix(in oklab, var(--accent) 55%, transparent); stroke: var(--accent); }
+.hv .cells.c-offline { stroke: var(--danger); stroke-dasharray: 2 2; }
+.hv .cells.c-gone { stroke: var(--muted); stroke-dasharray: 2 2; }
+.hv .cells.c-maintenance { stroke: var(--warning); fill: color-mix(in oklab, var(--warning) 18%, transparent); }
+@media (hover: hover) and (pointer: fine) { .hv a:hover .cellh { stroke-width: 3; } }
+.hexes { display: flex; flex-direction: column; align-items: flex-start; }
+.hexrow { display: flex; }
+.hexrow + .hexrow { margin-top: -7px; }
+.hexrow.odd { margin-left: 13px; }
+/* the button is clipped to the hexagon, so only the cell itself takes a click; everything drawn sits 2 px inside the clip */
+.hexc { width: 26px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; flex: none; display: inline-block; vertical-align: middle; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+span.hexc, span.cell { cursor: default; }
+.hexc svg { display: block; width: 26px; height: 28px; }
+.hexc polygon { fill: var(--mark-passed); stroke: none; stroke-width: 2; stroke-linejoin: round; }
+.hexc .crack { fill: none; stroke: var(--raised); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hexc circle { fill: var(--warning); }
+.hexc.failed polygon { fill: var(--danger); }
+.hexc.broken polygon { fill: color-mix(in oklab, var(--warning) 14%, transparent); stroke: var(--warning); }
+.hexc.skipped polygon { fill: none; stroke: color-mix(in oklab, var(--ink) 55%, transparent); stroke-width: 1.2; stroke-dasharray: 3 2.4; }
+.hexc.pending polygon { fill: color-mix(in oklab, var(--ink) 9%, transparent); }
+.hexc.running polygon { fill: var(--accent); }
+.hexc[aria-pressed="true"] polygon { stroke: var(--ink); stroke-width: 3; }
+/* an outline would be clipped with the hexagon, so the focus ring is drawn on the cell itself */
+.hexc:focus-visible { outline: none; }
+.hexc:focus-visible polygon { stroke: var(--focus); stroke-width: 3.5; stroke-dasharray: none; }
+
+/* ---------- Sonar ---------- */
+.wg .e1 { fill: var(--accent); stroke: none; }
+.wg .e1.t { fill: none; stroke: var(--warning); }
+.wg .e2 { fill: var(--danger); stroke: none; }
+.wg .ring { stroke: var(--accent); stroke-width: 1; }
+.wg .ring.x { stroke: var(--danger); }
+.sn .ring { fill: none; stroke: color-mix(in oklab, var(--ink) 30%, transparent); stroke-width: 1; }
+.sn .bezel { fill: none; stroke: var(--border-control); stroke-width: 1.6; }
+.sn .spoke { stroke: var(--border); stroke-width: 1; stroke-dasharray: 4 5; }
+.sn .hub { fill: var(--ink); }
+.sn .ring, .sn .bezel, .sn .spoke, .sn .lead, .sn .b-halo, .sn .b-off, .sn .b-mnt, .sn .b-gone { vector-effect: non-scaling-stroke; }
+.sn .sweep { transform-origin: 300px 300px; transform: rotate(var(--to)); animation: sweep 900ms var(--ease-out); }
+@keyframes sweep { from { transform: rotate(var(--from)); } }
+.sn .wedge { fill: color-mix(in oklab, var(--accent) 14%, transparent); }
+.sn .lead { stroke: var(--accent); stroke-width: 2; }
+.sn .rl { text-anchor: middle; font-size: var(--fs, 10px); paint-order: stroke; stroke: var(--raised); stroke-width: 4px; stroke-linejoin: round; }
+.sn .hl { fill: var(--ink); font-size: var(--fsb, 12px); font-weight: 600; }
+.sn .b-on { fill: var(--accent); }
+.sn .b-halo { fill: none; stroke: var(--accent); stroke-width: 1.6; }
+.sn .b-off { fill: var(--raised); stroke: var(--danger); stroke-width: 1.6; stroke-dasharray: 3 3; }
+.sn .b-mnt { fill: var(--raised); stroke: var(--warning); stroke-width: 1.8; }
+.sn .b-gone { fill: var(--raised); stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 3 3; }
+.sn .q { fill: var(--danger); font-size: var(--fs, 11px); font-weight: 600; text-anchor: middle; }
+.sn .bl { fill: var(--ink); font-family: var(--font-mono); font-size: var(--fs, 10.5px); text-anchor: middle; paint-order: stroke; stroke: var(--raised); stroke-width: 3px; stroke-linejoin: round; }
+.spectrum.sound { align-items: flex-start; border-top: 2px solid var(--border-control); padding-top: 0; }
+.spectrum.sound button { border-radius: 0 0 2px 2px; }
+.spectrum.sound button[aria-pressed="true"]::after { bottom: auto; top: -6px; }
+.spectrum.sound button.failed::before { bottom: auto; top: calc(100% + 2px); }
+
+/* ---------- Weather station ---------- */
+.wg .sun { stroke: var(--accent); }
+.wg .cloud { stroke: var(--ink); }
+.wg .cloud.t { stroke: var(--warning); }
+.wg .cloud.x { stroke: var(--danger); }
+.wg .bolt { stroke: var(--danger); stroke-width: 1.8; }
+.wg .cloud.g { stroke: var(--muted); stroke-dasharray: 2 2.4; }
+.wsky { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--s4); margin-bottom: var(--s4); }
+.wcell { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s3); border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); min-width: 0; }
+.wcell.clash { border-color: var(--danger); }
+.wcell.tail { border-color: var(--warning); border-style: dashed; }
+.wcell.gone { border-color: var(--border-control); border-style: dashed; background: none; }
+.wbig { width: 96px; height: 52px; }
+.wdev { display: inline-flex; align-items: center; gap: var(--s1); min-height: 24px; padding: 0 var(--s2); border-radius: var(--r-sm); background: color-mix(in oklab, var(--ink) 8%, transparent); font-family: var(--font-mono); font-size: var(--t-xs); text-decoration: none; }
+.whours { display: grid; grid-template-columns: repeat(24, minmax(max(22px, 1.6em), 1fr)); gap: 2px; font-size: var(--t-xs); }
+/* The day is drawn for the width it gets. In a box under about 575 px it stands in two rows of twelve hours, so no hour is off the side;
+   with enlarged text, fewer hours fit in a row and it takes more rows. The 7.4% keeps a row to twelve at most. */
+:root[data-concept="weather"] #heroBox { container: hero / inline-size; }
+@container hero (max-width: 575px) { .whours { grid-template-columns: repeat(auto-fit, minmax(max(1.6em, 7.4%), 1fr)); row-gap: var(--s3); } }
+.whours li { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--s1) 0; border-radius: var(--r-sm); }
+.whours li.past .wbar i { background: none; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink) 62%, transparent); }
+.whours li.now { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.whours li.clash { background: var(--danger-tint); }
+.whours li.tail { background: var(--warning-tint); }
+.whours .wtop { height: 16px; font-size: 13px; }
+.whours .wbar { display: flex; align-items: flex-end; width: 14px; height: 64px; border-radius: 7px; background: color-mix(in oklab, var(--ink) 8%, transparent); overflow: hidden; }
+.whours .wbar i { display: block; width: 100%; border-radius: 7px; background: color-mix(in oklab, var(--ink) 62%, transparent); }
+.whours .num { min-height: 1.4em; }
+.flags { position: relative; height: 44px; }
+.flag { position: absolute; bottom: 0; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 2px; min-height: 24px; min-width: 24px; padding: 0 var(--s1); border: 0; background: none; color: var(--ink); font-size: 11px; font-weight: 600; cursor: pointer; }
+.flag.up { bottom: 20px; }
+
+/* ---------- component ideas ---------- */
+.larc { display: block; width: 100%; max-width: 260px; height: auto; }
+.larc .ground { stroke: var(--border-control); stroke-width: 1.2; }
+.larc .pad { fill: var(--raised-2); stroke: var(--border-control); stroke-width: 1.2; }
+.larc .way { fill: none; stroke: var(--border-control); stroke-width: 1.6; stroke-dasharray: 2 2.4; }
+.larc .flown { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; }
+.larc .stg { fill: var(--surface); stroke: var(--border-control); stroke-width: 1.6; }
+.larc .stg.done { fill: var(--accent); stroke: var(--accent); }
+.larc .stg.cur { stroke: var(--accent); stroke-width: 2.2; }
+.larc .craft { fill: var(--ink); stroke: var(--accent); stroke-width: 2; }
+.larc .drop { stroke: var(--border-control); stroke-width: 1; stroke-dasharray: 1.5 2.5; }
+.larc text { font-family: var(--font-sans); font-size: 9.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.larc text.done { fill: var(--ink); }
+.larc text.cur { fill: var(--ink); font-weight: 600; }
+.loom { display: block; max-width: none; height: auto; }
+.loomrow { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--s4) var(--s8); }
+.loomrow > * { min-width: 0; max-width: 100%; }
+.loomrow > .col { flex: 1 1 14rem; }
+.loom .warp { stroke: color-mix(in oklab, var(--ink) 30%, transparent); stroke-width: 2; }
+.loom .weft { fill: none; stroke: color-mix(in oklab, var(--ink) 62%, transparent); stroke-width: 1.6; }
+.loom .weft.gap { stroke: var(--muted); stroke-dasharray: 2 7; }
+.loom .stitch { stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+.loom .knot { fill: var(--danger); }
+.loom .snag { fill: var(--warning); }
+.loom text { font-family: var(--font-mono); font-size: 10px; fill: var(--muted); }
+.ripples * { vector-effect: non-scaling-stroke; }
+.rip { display: block; width: 100%; max-width: 340px; height: auto; }
+.eclbig.ripples { width: 176px; }
+.ripples .usual { fill: color-mix(in oklab, var(--ink) 6%, transparent); stroke: var(--ink); stroke-width: 1.6; }
+.ripples .slow { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.ripples .stone { fill: var(--ink); stroke: none; }
+.ripples .stone.two { fill: var(--accent); }
+.ripples .stone.two.tail { fill: var(--warning); }
+.ripples .stone.two.clash { fill: var(--danger); }
+.ripples text { font-family: var(--font-sans); font-size: 12px; fill: var(--muted); }
+.ripples text.clash { fill: var(--danger); font-weight: 600; }
+.ripples text.tail { fill: var(--warning); font-weight: 600; }
+
+@media (max-width: 560px) {
+  .wweek { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (forced-colors: active) {
+  .wweek li > *, .wcell, .cell, .tray { border: 1px solid CanvasText; }
+  .wcell.gone { border-style: dashed; }
+  /* the hours of the day and the seed trays are data drawn with boxes: they keep their own fills */
+  .whours, .tray { forced-color-adjust: none; }
+  .hexc { forced-color-adjust: none; }
+  .hexc polygon, .hexc.failed polygon, .hexc circle { fill: CanvasText; }
+  .hexc .crack { stroke: Canvas; }
+  .hexc.broken polygon, .hexc.skipped polygon, .hexc.pending polygon { fill: Canvas; stroke: CanvasText; }
+  .hexc.pending polygon { stroke: GrayText; stroke-width: 1; }
+  .hexc.running polygon { fill: Highlight; }
+  .hexc[aria-pressed="true"] polygon, .hexc:focus-visible polygon { stroke: Highlight; }
+}

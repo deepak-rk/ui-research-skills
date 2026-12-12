@@ -1,0 +1,78 @@
+/* world-abacus.css: Abacus. Every colour comes from the tokens. Class names start with "ab" so they never meet another idea's. */
+.abacus { display: block; max-width: 100%; height: auto; margin-inline: auto; overflow: visible; }
+.abacus text { fill: var(--muted); font-size: var(--fs, 11px); font-family: var(--font-sans); font-variant-numeric: tabular-nums; }
+.abacus .abrl { fill: var(--ink); font-weight: 600; }
+.abacus .abhot { fill: var(--danger); }
+.abacus .abnote { fill: var(--muted); font-weight: 400; }
+.abacus .abnum { fill: var(--ink); font-size: var(--fsb, 22px); font-weight: 600; }
+.abacus .abcap { fill: var(--muted); }
+.abacus .abframe { fill: color-mix(in oklab, var(--ink) 3%, var(--raised)); stroke: var(--border-control); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.abs .abrod { fill: none; stroke: color-mix(in oklab, var(--ink) 55%, var(--raised)); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.abs .abrod.gone { stroke: var(--muted); stroke-dasharray: 5 4; }
+.abs .abthread { fill: none; stroke: color-mix(in oklab, var(--ink) 55%, var(--raised)); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+.abs .abb { stroke-width: 1.8; vector-effect: non-scaling-stroke; }
+.abs .abb.free { fill: color-mix(in oklab, var(--accent) 16%, var(--raised)); stroke: var(--accent); stroke-width: 2.6; }
+.abs .abb.smoke { fill: var(--raised); stroke: var(--ink); }
+.abs .abin { fill: none; stroke: var(--ink); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.abs .abb.busy { fill: color-mix(in oklab, var(--ink) 78%, var(--raised)); stroke: none; }
+.abs .abb.off { fill: var(--raised); stroke: var(--danger); }
+.abs .abx { fill: none; stroke: var(--danger); stroke-width: 1.8; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.abs .abb.gone { fill: var(--raised); stroke: var(--muted); stroke-dasharray: 3 3; }
+.abs .q { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.abs .abb.ab5 { stroke-width: 3; }
+.abs .abd { fill: var(--ink); font-weight: 600; }
+.abs .abd.on { fill: var(--surface); }
+.abacus .abhalo { fill: transparent; stroke: transparent; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.abacus a { cursor: pointer; }
+.abacus a:focus-visible { outline: none; }   /* the halo is the focus mark: an outline is boxy round a bead */
+.abacus a:focus-visible .abhalo, .abacus a:hover .abhalo { stroke: var(--focus); }
+svg.abk { width: 20px; height: 14px; flex: none; display: inline-block; }
+svg.abk.ab5k { width: 26px; height: 18px; }
+.ab5k .abd { font-size: 11px; }
+.abwords { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: var(--s3) var(--s6); }
+.abgroups { display: flex; flex-direction: column; gap: var(--s1); margin-top: var(--s1); }
+.abgroups > li { display: flex; flex-direction: column; }
+.abchips { display: flex; flex-direction: column; min-width: 0; }
+.abchip { display: flex; align-items: center; gap: var(--s2); min-height: 28px; padding: 2px var(--s1); border-radius: var(--r-sm); text-decoration: none; max-width: 100%; }
+.abchip .abcn { overflow-wrap: anywhere; }
+.abchip.gone { background: none; box-shadow: inset 0 0 0 1px var(--border-control); }
+@media (hover: hover) and (pointer: fine) { .abchip:hover { background: color-mix(in oklab, var(--ink) 10%, transparent); } }
+
+/* the sign: two beads on a short rod */
+.wg .abs-r { stroke: var(--ink); stroke-width: 1.2; }
+.wg .abs-a { fill: color-mix(in oklab, var(--ink) 62%, transparent); stroke: none; }
+.wg .abs-b { fill: var(--accent); stroke: none; }
+.wg .abs-b.t { fill: none; stroke: var(--warning); stroke-width: 1.5; stroke-dasharray: 2 1.4; }
+.wg .abs-b.x { fill: var(--danger); stroke: var(--surface); stroke-width: 1; }
+
+/* the run as bead rods */
+.abrun { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--s4) var(--s6); }
+.abf { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
+.abf > .row { flex-wrap: wrap; }
+.abline { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; }
+.abline::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--t-xs) * 1.4 + 13px); height: 2px; background: color-mix(in oklab, var(--ink) 55%, var(--raised)); }
+.abgrp { display: flex; position: relative; }
+.abt { position: relative; width: 24px; height: calc(var(--t-xs) * 1.4 + 28px); padding: 0; border: 0; border-radius: var(--r-sm); background: none; color: inherit; cursor: pointer; }
+.abt.g5 { margin-inline-end: 6px; }
+.abt .abtb { position: absolute; left: 2px; width: 20px; height: 14px; top: calc(var(--t-xs) * 1.4 + 7px); border-radius: 50%; box-sizing: border-box; }
+.abt.passed .abtb { background: var(--mark-passed); }
+.abt.failed .abtb { background: var(--danger); }
+.abt.broken .abtb { left: 5px; width: 14px; height: 14px; border: 2px solid var(--warning); border-radius: 2px; background: var(--raised); transform: rotate(45deg); }
+.abt.running .abtb { border: 2.5px solid var(--accent); background: var(--raised); }
+.abt.pending .abtb { border: 1.5px solid color-mix(in oklab, var(--ink) 40%, var(--raised)); background: var(--raised); }
+.abt.skipped .abtb { border: 2px dashed var(--muted); background: var(--raised); }
+.abt .abtn { position: absolute; left: 0; right: 0; top: 2px; text-align: center; font-size: var(--t-xs); line-height: 1.2; font-weight: 600; color: var(--danger); }
+.abt.broken .abtn { color: var(--warning); }
+.abhang { display: flex; flex-wrap: wrap; margin-top: calc(-1 * var(--t-xs) * 1.4 + 2px); }
+.abhang .abt::before { content: ""; position: absolute; left: 11px; width: 2px; top: 0; height: calc(var(--t-xs) * 1.4 + 7px); background: color-mix(in oklab, var(--ink) 55%, var(--raised)); }
+.abt[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.abt:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+@media (hover: hover) and (pointer: fine) { .abt:hover { background: color-mix(in oklab, var(--ink) 6%, transparent); } }
+
+@media (forced-colors: active) {
+  /* the bead rods are data drawn with boxes: they keep their own fills (the theme follows the system palette, see applyTheme) */
+  .abrun { forced-color-adjust: none; }
+  .abt:focus-visible { outline-color: Highlight; }
+  .abchip { border: 1px solid CanvasText; }
+  .abchip.gone { border-style: dashed; }
+}
