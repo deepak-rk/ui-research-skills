@@ -4,6 +4,8 @@ What the owner of these skills has said about UI work, with the event behind eac
 
 | Date | Preference | What happened |
 |---|---|---|
+| 2026-12-13 | With many references, work in parallel and keep moving: fan out agents to read them, decide yourself, then report. Speed matters when other work is waiting on the result. | Seventeen videos were given with "take proper decisions" and "run parallel agents if needed"; mid-way the owner asked to expedite because two other agents were waiting on the inputs. |
+| 2026-12-13 | Lessons from references go into the skills themselves, checked against what the skills already say, not into a separate pile of notes. | Asked to "enhance this skill using new resources and the references". |
 | 2026-12-12 | Cover every look the product has, not only the favourite. | Ideas and screenshots were made for Observatory alone. "Also take into consideration for Greenhouse, you have only done Observatory." |
 | 2026-12-12 | When references are videos, say up front that only still frames were read and the sound was not heard. | The owner had to ask "so both the videos were referred, right?" |
 | 2026-12-12 | Pack an experiment in one folder with the brief, the inputs, a product brief with screenshots and one folder per model, so models can be compared on the same task. | Asked for directly after the first motion sketches. |

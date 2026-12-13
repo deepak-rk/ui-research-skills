@@ -5,6 +5,7 @@ What was learned doing UI work in the Mobile Hub project, kept here so other pro
 | File or folder | What it is |
 |---|---|
 | [`owner-preferences.md`](./owner-preferences.md) | What the owner has asked for and rejected, each with the event behind it. Read this first in any new project. |
+| [`reel-lessons-2026-12-13.md`](./reel-lessons-2026-12-13.md) | Seventeen practitioner reels: what each taught, where it went in the skills, and the decisions where a reel disagreed with a skill. |
 | [`mobile-hub/ui/guidelines.md`](./mobile-hub/ui/guidelines.md) | The binding UI guideline of the real app: colour, type, spacing, status system, states every screen handles, what "done" means. A model for writing one elsewhere. |
 | [`mobile-hub/ui/direction-plan.md`](./mobile-hub/ui/direction-plan.md) | A proposed direction written as a plan, with its one open decision. |
 | [`mobile-hub/ui/research-notes.md`](./mobile-hub/ui/research-notes.md) | Review, evidence and rationale for ten visual samples. |

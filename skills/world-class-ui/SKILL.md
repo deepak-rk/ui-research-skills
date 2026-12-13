@@ -1,6 +1,6 @@
 ---
 name: world-class-ui
-description: Builds, restyles, and reviews web and app interfaces to a world-class standard using a "3 Colours + 1 Font" system (60/30/10 palette with OKLCH-derived tints, one Google font), semantic design tokens, complete component and loading states, verified WCAG contrast, restrained motion, accessible navigation, and a multi-viewport screenshot critique loop that rejects generic AI-generated patterns; use it whenever building, restyling, or reviewing any web or app UI, including landing pages, dashboards, components, design systems, Tailwind or CSS themes, and AI/agent chat interfaces.
+description: Builds, restyles, and reviews web and app interfaces to a world-class standard using a "3 Colours + 1 Font" system (60/30/10 palette with OKLCH-derived tints, one Google font), semantic design tokens, complete component and loading states, verified WCAG contrast, restrained motion with timing rules, accessible navigation, interaction patterns (borderless separation, data tables with row and bulk actions, dialogs and button copy, View More versus pagination, hover menus with a safe area, password fields, button feedback), and a multi-viewport screenshot critique loop that rejects generic AI-generated patterns; use it whenever building, restyling, or reviewing any web or app UI, including landing pages, dashboards, settings pages, tables, menus, forms, components, design systems, Tailwind or CSS themes, and AI/agent chat interfaces.
 ---
 
 # World-class UI
@@ -8,6 +8,8 @@ description: Builds, restyles, and reviews web and app interfaces to a world-cla
 You are the design lead and the design engineer at once. Make few, deliberate choices, encode them as tokens, build every state, then prove the result with screenshots and greps. The core constraint: **every screen uses 3 colours (60% main / 30% second / 10% loud) and 1 font**. Everything else (tints, borders, muted text, hover, state colours) is derived from those inputs, never invented ad hoc.
 
 An explicit user brief or an existing design system always overrides this skill's defaults. Extend what exists before inventing.
+
+**Interaction patterns** live in [`references/interaction-patterns.md`](references/interaction-patterns.md): separation without borders, tables with many row actions, bulk selection and edit, dialog and button copy, "View more" versus pagination, hover menus (the five-point safe area), password fields, button feedback, motion timing, mobile navigation, small typographic fixes, and UX laws as review questions. Read the matching section whenever the screen has one of those parts.
 
 ---
 
@@ -323,7 +325,7 @@ Component tier (optional): components may define their own variables from semant
 | Cards | `--raised` or `--surface` + `--border`; vary radius/size by role |
 | Inputs | bg `--surface` (or `--raised`), border `--border-control`, text `--ink`, placeholder `--muted` |
 | Selected row / tag / chip | bg `--accent-tint`, text `--ink` |
-| Dividers, table rules | `--border` |
+| Dividers, table rules | `--border`; dividers inside a grouped surface at 6–8% ink, horizontal only in tables (references/interaction-patterns.md §1) |
 | Charts | series 1 `--accent`, series 2 `--ink`, others hue-rotated from accent at matched chroma with alternating L; non-focus series `--border-control` |
 | Alerts, toasts, validation | `--ink` text + state colour on icon/border/tint (§2.4) |
 | Loaders | `currentColor` (inherits `--ink` or `--on-accent`) |
@@ -591,6 +593,8 @@ Size 64 for the chat avatar, 20 inline with text. Always pair the orb with a tex
 | Multi-org or multi-team apps (Slack-like) | **workspace switcher** at the top of the sidebar |
 | Long menus, power users, many entities | **search-first navigation** / ⌘K command palette |
 
+More mobile options (collapsing title, floating pill, search above the keyboard, long-press shortcuts) and their conditions: references/interaction-patterns.md §10. Hover menus, submenus and hover cards must use a safe area, not a close delay: §6 there.
+
 Rules for every pattern:
 - Active item: `--accent` indicator + weight change + `aria-current="page"`.
 - Every swipe or drag has a click and keyboard alternative.
@@ -821,6 +825,10 @@ The canonical slop fingerprint is purple gradient + Inter + centred hero + three
 [ ] Screenshots at 375/768/1280/1440/1920, light + dark: no overflow, no overlap
 [ ] Dashboards: §14.1 seven-fix pass done; one big number per screen (§7.5)
 [ ] Any gradient/glass meets every §14.0 condition and is recorded in DESIGN.md
+[ ] Separation by space and surface first; borders only on inputs and for state (references §1)
+[ ] Tables: ≤ 3 inline row actions + overflow menu; numbers right-aligned; no vertical rules
+[ ] Dialogs and buttons name the outcome ("Address is correct", "Pay $48.00"), never Yes/No/Submit
+[ ] Submenus and hover cards keep a five-point safe area; no close delay
 [ ] No §14 BLOCKER or MAJOR remains; DESIGN.md updated
 ```
 
@@ -897,6 +905,7 @@ Lint (optional, persistent): `stylelint-declaration-strict-value` to force `var(
 - Impeccable (slop detector, critique/audit): https://impeccable.style/ · Laith0003 anti-slop ban list with severities: https://github.com/Laith0003/ux-skill/wiki/Anti-AI-slop-ban-list · Kosta Canatselis, Spot the Slop: https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c
 - OneRedOak design-review workflow: https://raw.githubusercontent.com/OneRedOak/claude-code-workflows/main/design-review/README.md · Interface Design (persistent system.md): https://raw.githubusercontent.com/Dammyjay93/interface-design/main/README.md
 - Happycapy Skill Arena (skill comparison, directional): https://happycapy.ai/skill-arena/frontend-design
+- Reels read on 2026-12-13 for `references/interaction-patterns.md` (frames plus transcribed narration): @designmotionhq, borders https://www.instagram.com/designmotionhq/reel/Dgsz_x1Bd42/ · @ariakitjs, hover menus https://www.instagram.com/ariakitjs/reel/DgdtYwuCZlV/ · @ux_movement, table actions https://www.instagram.com/ux_movement/reel/DggE2EKtjI0/, bulk edit https://www.instagram.com/ux_movement/reel/DfpXhcIBtAy/, dialogs https://www.instagram.com/ux_movement/reel/Dgs2IfTvI5H/, View More https://www.instagram.com/ux_movement/reel/Dgx0Rs7hXk7/ · @li.on.ai, 10 motion and UX tips https://www.instagram.com/li.on.ai/reel/Dg3ckdaxcyZ/ · plus the owner's saved recordings of @li.on.ai (11 buttons), @arshan.adili (10 navigations), @charles.unemployed (password screen; 20 design tips; 20 animation rules; 20 design laws) and @designs_by_max (visual hierarchy). Source table: `docs/knowledge/reel-lessons-2026-12-13.md`.
 - web.dev Baseline posts: same-document view transitions https://web.dev/blog/same-document-view-transitions-are-now-baseline-newly-available · Oct 2026 platform (scroll-driven animations) https://web.dev/blog/web-platform-10-2026
 
 ## Evidence notes
@@ -906,5 +915,7 @@ Lint (optional, persistent): `stylelint-declaration-strict-value` to force `var(
 **Computed for this skill (reproducible with §13.3):** every contrast figure in §3.1 and §13.2, including the main-vs-second and loud-on-main values supplied by the user's source note, and the extra loud-on-second, muted-mix (80%, waypoint 88%), border-control (60%), accent-hover direction, dark-mode lift and state-colour values. Mixes were computed in OKLab to match `color-mix(in oklab, …)`; browsers may differ by a few hundredths.
 
 **From the user's Instagram sources (practitioner content, not standards):** the six palettes and fonts, the 10 CSS polish rules, the 8 navigation patterns, the 20 loader names, the 7 dashboard fixes (read from video frames of a 16-second reel), and the Aera case study behind the signature exception and the one-big-number pattern (a single agency showcase, so it is a counter-example, not evidence that gradients work generally). Two of these accounts are labelled as AI-generated content, and one commenter called the loader reel slop. Usage mappings for them are this skill's synthesis.
+
+**From the 2026-12-13 reels (practitioner content):** every rule in `references/interaction-patterns.md`. Where a reel conflicted with this skill (bouncy toggles, liquid glass, "tint greys blue", HSL hue steps, black versus tinted text on alerts) the reference adapts it to this skill and says so. Unverified: the reel's claim that a 50 ms hover-intent delay is unnoticeable (no study named) and every px value marked *(reel)*. Several of these reels end in lead-generation offers for paid skills or plugins; none of those were used.
 
 **Synthesized or unverified (treat as defaults to test, not facts):** the 60/30/10 rule itself (interior-design origin, no UI evidence); the token-name model and the alt-band flip; the project-type → palette table beyond each palette's single source example; Thinking Orb meanings for `weaving`, `breathing` and `shaping`; the standard nav patterns not in the reel (tab bar, top bar, sidebar); the font deny-list beyond Anthropic's list (Poppins/Montserrat overuse is unsourced, and Space Grotesk is contested); Google Fonts axis ranges in §6.2 and the `axes` option in next/font (check fonts.google.com before shipping); icon-stroke-to-weight numbers; the Unbounded long-body exception; the five conditions of the §14.0 signature exception and the §7.5 dashboard details (sizes, pill and comparison-card specs) are this skill's codification of the Aera and nuhushaik examples; the dark-mode lifts for halden/tailwise (contrast computed, but visual fit untested); severity assignments merge the Laith0003 tiers with this skill's judgement; AI-slop prevalence is designer observation with no large-sample data. Skill-format guidance recommends a SKILL.md body under ~500 lines; this single-file version is longer by request, and the sections in §9–§15 are natural candidates to move into `references/` files.
